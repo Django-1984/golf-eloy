@@ -42,7 +42,23 @@ python manage.py test
 
 ## Publicación
 
-Repositorio Git local inicializado. No se ha creado repositorio remoto ni se ha publicado la web. Django necesita alojamiento Python; el alojamiento de Sites basado en Workers no ejecuta este backend.
+Repositorio: https://github.com/Django-1984/golf-eloy. Django necesita alojamiento Python; el alojamiento de Sites basado en Workers no ejecuta este backend.
+
+### Railway paso a paso
+
+1. Crear un proyecto en Railway y añadir un servicio PostgreSQL (nombre `Postgres`).
+2. Añadir un servicio desde GitHub y seleccionar `Django-1984/golf-eloy`, rama `main`.
+3. En **Variables** del servicio web configurar:
+   - `DATABASE_URL`: `${{Postgres.DATABASE_URL}}` (referencia a la base de datos del mismo proyecto).
+   - `DJANGO_SECRET_KEY`: una cadena aleatoria larga y privada. Puedes generarla localmente con `python -c "import secrets; print(secrets.token_urlsafe(64))"`. No subirla a GitHub.
+   - `DJANGO_DEBUG`: `0`.
+4. Desplegar. Railway detecta el Dockerfile; el arranque ejecuta migraciones y carga el contenido inicial sin sobrescribir ediciones. Gunicorn usa el puerto que asigna Railway y WhiteNoise sirve CSS e imágenes.
+5. En **Settings → Networking**, generar un dominio público. Se admite automáticamente mediante `RAILWAY_PUBLIC_DOMAIN`; volver a desplegar si el dominio se genera después del arranque.
+6. Crear el administrador desde una sesión de terminal del servicio desplegado: `python manage.py createsuperuser`. Abrir `/admin/` para editar.
+
+Para un dominio propio añadir `DJANGO_ALLOWED_HOSTS=tu-dominio.es,www.tu-dominio.es` y `DJANGO_CSRF_TRUSTED_ORIGINS=https://tu-dominio.es,https://www.tu-dominio.es`. No usar SQLite en Railway: la configuración exige PostgreSQL para evitar perder las ediciones al desplegar. Mantener una única réplica de la web con este arranque; para escalar separar migraciones en un paso de despliegue.
+
+Guía oficial: https://railway.com/guides/django
 
 Configurar variables del proceso: `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY` (secreto aleatorio) y `DJANGO_ALLOWED_HOSTS` (dominios separados por comas). El código no carga archivos `.env` automáticamente. Ejecutar migraciones y `collectstatic`, servir estáticos mediante el servidor web y usar un servidor WSGI de producción. SQLite sirve para desarrollo; para múltiples instancias configurar PostgreSQL y copias de seguridad. Revisar configuración de HTTPS según el proxy y ejecutar `python manage.py check --deploy` con los valores de producción.
 
