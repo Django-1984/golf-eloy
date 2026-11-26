@@ -1,0 +1,6 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Clases de golf con Eloy Arjona en Valle del Este, Vera. Iniciación, swing, juego corto y clases en familia."><title>{{ site.name }} · Golf coach en Vera</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header"><a class="brand" href="/">{{ site.name }}<small>GOLF COACH · VERA</small></a><nav aria-label="Navegación principal"><a href="#clases">Las clases</a><a href="#eloy">Conoce a Eloy</a><a href="#campo">El campo</a><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></nav><a class="button small" href="#contacto">Hablemos de golf</a></header>
+<main id="contenido">{% block content %}{% endblock %}</main>
+<footer><a class="brand" href="/">{{ site.name }}<small>GOLF COACH · VERA</small></a><p>Tu siguiente buen golpe empieza aquí.</p><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a><a href="#privacidad">Privacidad</a><span>© {% now 'Y' %} {{ site.name }}</span></footer></body></html>
